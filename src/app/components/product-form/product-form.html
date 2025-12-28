@@ -1,0 +1,117 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h2>
+  
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Product Name</label>
+      <input type="text" formControlName="name" placeholder="e.g., Classic Peanut Butter">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Type</label>
+        <select formControlName="type">
+          <option value="">Select type</option>
+          <option value="peanut">Peanut</option>
+          <option value="almond">Almond</option>
+          <option value="cashew">Cashew</option>
+          <option value="walnut">Walnut</option>
+          <option value="hazelnut">Hazelnut</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select formControlName="category">
+          <option value="">Select category</option>
+          <option value="Classic">Classic</option>
+          <option value="Premium">Premium</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Price ($)</label>
+        <input type="number" formControlName="price" step="0.01">
+      </div>
+
+      <div class="form-group">
+        <label>Size</label>
+        <input type="text" formControlName="size" placeholder="e.g., 350g">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea formControlName="description" rows="3"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Image URL</label>
+      <input type="text" formControlName="image" placeholder="https://...">
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="checkbox" formControlName="inStock">
+        In Stock
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>Ingredients</label>
+      <div formArrayName="ingredients">
+        <div *ngFor="let ing of ingredients.controls; let i = index" class="array-item">
+          <input type="text" [formControlName]="i" placeholder="e.g., roasted peanuts">
+          <button type="button" (click)="removeIngredient(i)" *ngIf="ingredients.length > 1">Remove</button>
+        </div>
+      </div>
+      <button type="button" (click)="addIngredient()">+ Add Ingredient</button>
+    </div>
+
+    <div class="form-group">
+      <label>Allergens</label>
+      <div formArrayName="allergens">
+        <div *ngFor="let all of allergens.controls; let i = index" class="array-item">
+          <input type="text" [formControlName]="i" placeholder="e.g., peanuts">
+          <button type="button" (click)="removeAllergen(i)" *ngIf="allergens.length > 1">Remove</button>
+        </div>
+      </div>
+      <button type="button" (click)="addAllergen()">+ Add Allergen</button>
+    </div>
+
+    <div class="nutrition-group" formGroupName="nutritionPer100g">
+      <h3>Nutrition per 100g</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Calories</label>
+          <input type="number" formControlName="calories">
+        </div>
+        <div class="form-group">
+          <label>Protein (g)</label>
+          <input type="number" formControlName="protein">
+        </div>
+        <div class="form-group">
+          <label>Fat (g)</label>
+          <input type="number" formControlName="fat">
+        </div>
+        <div class="form-group">
+          <label>Carbs (g)</label>
+          <input type="number" formControlName="carbs">
+        </div>
+        <div class="form-group">
+          <label>Fiber (g)</label>
+          <input type="number" formControlName="fiber">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="!productForm.valid" class="btn-primary">
+        {{ isEditMode ? 'Update' : 'Add' }} Product
+      </button>
+      <button type="button" (click)="cancel()" class="btn-secondary">Cancel</button>
+    </div>
+  </form>
+</div>

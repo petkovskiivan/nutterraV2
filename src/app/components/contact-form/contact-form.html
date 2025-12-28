@@ -1,0 +1,58 @@
+<div class="contact-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Contact Us</mat-card-title>
+      <mat-card-subtitle>We'd love to hear from you!</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+        <mat-form-field class="full-width">
+          <mat-label>Your Name</mat-label>
+          <input matInput formControlName="name" placeholder="John Doe">
+          @if (contactForm.get('name')?.hasError('required') && contactForm.get('name')?.touched) {
+            <mat-error>Name is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="john@example.com">
+          @if (contactForm.get('email')?.hasError('required') && contactForm.get('email')?.touched) {
+            <mat-error>Email is required</mat-error>
+          }
+          @if (contactForm.get('email')?.hasError('email') && contactForm.get('email')?.touched) {
+            <mat-error>Please enter a valid email</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Message</mat-label>
+          <textarea matInput formControlName="message" rows="6" placeholder="Tell us what you think..."></textarea>
+          @if (contactForm.get('message')?.hasError('required') && contactForm.get('message')?.touched) {
+            <mat-error>Message is required</mat-error>
+          }
+          @if (contactForm.get('message')?.hasError('minlength') && contactForm.get('message')?.touched) {
+            <mat-error>Message must be at least 10 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="!contactForm.valid">
+            Send Message
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="contact-info">
+    <h2>Get in Touch</h2>
+    <p>Have questions about our products? Want to place a bulk order? We're here to help!</p>
+    <ul>
+      <li>📧 Email: info@nutbuttershop.com</li>
+      <li>📞 Phone: +1 (555) 123-4567</li>
+      <li>📍 Address: 3ta Makedonska brigada, Skopje</li>
+    </ul>
+  </div>
+</div>

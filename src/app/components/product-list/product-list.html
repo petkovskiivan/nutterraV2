@@ -1,0 +1,26 @@
+<div class="product-list-container">
+  <aside class="sidebar">
+    <app-filter-panel></app-filter-panel>
+  </aside>
+  
+  <main class="main-content">
+    <h2>Our Products</h2>
+    
+    @if (loading) {
+      <div class="loading">
+        <mat-spinner></mat-spinner>
+        <p>Loading products...</p>
+      </div>
+    } @else if (filteredProducts.length === 0) {
+      <div class="no-products">
+        <p>No products found matching your filters.</p>
+      </div>
+    } @else {
+      <div class="product-grid">
+        @for (product of filteredProducts; track product.id) {
+          <app-product-card [product]="product"></app-product-card>
+        }
+      </div>
+    }
+  </main>
+</div>

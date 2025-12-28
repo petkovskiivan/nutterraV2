@@ -1,0 +1,90 @@
+{
+  "products": [
+    {
+      "name": "Almond Butter",
+      "type": "almond",
+      "price": 12.99,
+      "size": "350g",
+      "description": "Rich almond butter with natural oils and nutrients",
+      "ingredients": [
+        "roasted almonds",
+        "sea salt"
+      ],
+      "allergens": [
+        "almonds",
+        "tree nuts"
+      ],
+      "nutritionPer100g": {
+        "calories": 614,
+        "protein": 21,
+        "fat": 55,
+        "carbs": 19,
+        "fiber": 8
+      },
+      "inStock": true,
+      "category": "Premium",
+      "image": "https://cookingwithayeh.com/wp-content/uploads/2023/05/Almond-Butter-Recipe-SQ-2.jpg",
+      "id": "2"
+    },
+    {
+      "name": "Cashew Butter",
+      "type": "cashew",
+      "price": 14.99,
+      "size": "350g",
+      "description": "Silky smooth cashew butter with a naturally sweet taste",
+      "ingredients": [
+        "roasted cashews"
+      ],
+      "allergens": [
+        "cashews",
+        "tree nuts"
+      ],
+      "nutritionPer100g": {
+        "calories": 587,
+        "protein": 18,
+        "fat": 49,
+        "carbs": 27,
+        "fiber": 3
+      },
+      "inStock": true,
+      "category": "Premium",
+      "image": "https://navitasorganics.com/cdn/shop/articles/20220519171610-superfood-cashew-butter-myfreshperspective-web3_ad8708b2-8e4a-4987-9eb2-24fb014514aa.jpg?v=1681932623&width=770",
+      "id": "3"
+    },
+    {
+      "name": "Walnut Butter",
+      "type": "walnut",
+      "price": 15.99,
+      "size": "350g",
+      "description": "Premium walnut butter rich in omega-3 fatty acids",
+      "ingredients": [
+        "roasted walnuts",
+        "sea salt"
+      ],
+      "allergens": [
+        "walnuts",
+        "tree nuts"
+      ],
+      "nutritionPer100g": {
+        "calories": 654,
+        "protein": 15,
+        "fat": 65,
+        "carbs": 14,
+        "fiber": 7
+      },
+      "inStock": false,
+      "category": "Premium",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgLgAZ-KGXjINRg1q_SnLxEWw03aJHw8e-lw&s",
+      "id": "4"
+    }
+  ],
+  "contactSubmissions": [
+    {
+      "id": "415c",
+      "name": "Ivan",
+      "email": "ivan.pet@gmail.com",
+      "message": "Porakadsad",
+      "date": "2025-12-23T19:45:54.332Z"
+    }
+  ]
+}

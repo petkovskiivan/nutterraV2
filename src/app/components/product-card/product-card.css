@@ -1,0 +1,46 @@
+.product-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.product-card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #667eea;
+  margin: 10px 0;
+}
+
+.description {
+  color: #666;
+  line-height: 1.5;
+}
+
+.chips {
+  margin-top: 10px;
+}
+
+mat-chip {
+  font-size: 0.85rem;
+}
+
+.out-of-stock {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+mat-card-actions {
+  margin-top: auto;
+  padding: 16px;
+}

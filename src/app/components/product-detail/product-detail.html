@@ -1,0 +1,97 @@
+@if (loading) {
+  <div class="loading">
+    <mat-spinner></mat-spinner>
+    <p>Loading product details...</p>
+  </div>
+} @else if (product) {
+  <div class="product-detail-container">
+    <button mat-button (click)="goBack()" class="back-button">
+      <mat-icon>arrow_back</mat-icon> Back to Products
+    </button>
+    
+    <mat-card class="product-detail-card">
+      <div class="product-content">
+        <div class="product-image">
+          <img [src]="product.image" [alt]="product.name">
+        </div>
+        
+        <div class="product-info">
+          <h1>{{ product.name }}</h1>
+          <p class="price">${{ product.price }}</p>
+          <p class="size">Size: {{ product.size }}</p>
+          
+          <mat-chip-set class="chips">
+            <mat-chip>{{ product.type | titlecase }}</mat-chip>
+            <mat-chip>{{ product.category }}</mat-chip>
+            <mat-chip [highlighted]="product.inStock" [class.out-of-stock]="!product.inStock">
+              {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
+            </mat-chip>
+          </mat-chip-set>
+          
+          <div class="description">
+            <h3>Description</h3>
+            <p>{{ product.description }}</p>
+          </div>
+          
+          <div class="ingredients">
+            <h3>Ingredients</h3>
+            <ul>
+              @for (ingredient of product.ingredients; track ingredient) {
+                <li>{{ ingredient }}</li>
+              }
+            </ul>
+          </div>
+          
+          <div class="allergens">
+            <h3>Allergens</h3>
+            <mat-chip-set>
+              @for (allergen of product.allergens; track allergen) {
+                <mat-chip class="allergen-chip">{{ allergen }}</mat-chip>
+              }
+            </mat-chip-set>
+          </div>
+          
+          <div class="nutrition">
+            <h3>Nutrition (per 100g)</h3>
+            <table>
+              <tr>
+                <td>Calories:</td>
+                <td>{{ product.nutritionPer100g.calories }} kcal</td>
+              </tr>
+              <tr>
+                <td>Protein:</td>
+                <td>{{ product.nutritionPer100g.protein }}g</td>
+              </tr>
+              <tr>
+                <td>Fat:</td>
+                <td>{{ product.nutritionPer100g.fat }}g</td>
+              </tr>
+              <tr>
+                <td>Carbs:</td>
+                <td>{{ product.nutritionPer100g.carbs }}g</td>
+              </tr>
+              <tr>
+                <td>Fiber:</td>
+                <td>{{ product.nutritionPer100g.fiber }}g</td>
+              </tr>
+            </table>
+          </div>
+          
+          <div class="actions">
+            <button mat-raised-button color="primary" (click)="editProduct()">
+              <mat-icon>edit</mat-icon> Edit Product
+            </button>
+            <button mat-raised-button color="warn" (click)="deleteProduct()">
+              <mat-icon>delete</mat-icon> Delete Product
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+} @else {
+  <div class="error">
+    <p>Product not found.</p>
+    <button mat-raised-button (click)="goBack()">Back to Products</button>
+  </div>
+}

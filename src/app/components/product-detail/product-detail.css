@@ -1,0 +1,126 @@
+.loading, .error {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.loading mat-spinner {
+  margin: 0 auto 20px;
+}
+
+.product-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.back-button {
+  margin-bottom: 20px;
+}
+
+.product-detail-card {
+  padding: 20px;
+}
+
+.product-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.product-image img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.product-info h1 {
+  margin-top: 0;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #667eea;
+  margin: 10px 0;
+}
+
+.size {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.chips {
+  margin-bottom: 30px;
+}
+
+.out-of-stock {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+.description, .ingredients, .allergens, .nutrition {
+  margin-bottom: 25px;
+}
+
+.description h3, .ingredients h3, .allergens h3, .nutrition h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.ingredients ul {
+  list-style: none;
+  padding: 0;
+}
+
+.ingredients li {
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.allergen-chip {
+  background-color: #ff9800 !important;
+  color: white !important;
+}
+
+.nutrition table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nutrition td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.nutrition td:first-child {
+  font-weight: bold;
+  width: 40%;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .product-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .product-info h1 {
+    font-size: 1.8rem;
+  }
+  
+  .actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,72 @@
+<div class="filter-panel">
+  <h3>Filters</h3>
+
+  <mat-form-field class="search-field">
+    <mat-label>Search products</mat-label>
+    <input matInput [(ngModel)]="filters.search" (ngModelChange)="onSearchChange()" placeholder="e.g., Peanut">
+  </mat-form-field>
+
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>Nut Type</mat-panel-title>
+    </mat-expansion-panel-header>
+    <div class="filter-options">
+      @for (type of nutTypes; track type) {
+        <mat-checkbox 
+          [checked]="isNutTypeChecked(type)"
+          (change)="onNutTypeChange(type, $event.checked)">
+          {{ type | titlecase }}
+        </mat-checkbox>
+      }
+    </div>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>Category</mat-panel-title>
+    </mat-expansion-panel-header>
+    <div class="filter-options">
+      @for (category of categories; track category) {
+        <mat-checkbox 
+          [checked]="isCategoryChecked(category)"
+          (change)="onCategoryChange(category, $event.checked)">
+          {{ category }}
+        </mat-checkbox>
+      }
+    </div>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>Price Range</mat-panel-title>
+    </mat-expansion-panel-header>
+    <div class="price-range">
+      <label>Min: ${{ filters.priceRange.min }}</label>
+      <mat-slider min="0" max="20" step="1" discrete>
+        <input matSliderThumb [(ngModel)]="filters.priceRange.min" (ngModelChange)="onPriceChange()">
+      </mat-slider>
+      
+      <label>Max: ${{ filters.priceRange.max }}</label>
+      <mat-slider min="0" max="20" step="1" discrete>
+        <input matSliderThumb [(ngModel)]="filters.priceRange.max" (ngModelChange)="onPriceChange()">
+      </mat-slider>
+    </div>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>Availability</mat-panel-title>
+    </mat-expansion-panel-header>
+    <div class="filter-options">
+      <mat-checkbox 
+        [checked]="filters.inStock === true"
+        (change)="onStockChange($event.checked ? true : null)">
+        In Stock Only
+      </mat-checkbox>
+    </div>
+  </mat-expansion-panel>
+
+  <button mat-raised-button color="warn" (click)="resetFilters()" class="reset-button">
+    Reset Filters
+  </button>
+</div>

@@ -1,0 +1,22 @@
+<mat-card class="product-card">
+  <img mat-card-image [src]="product.image" [alt]="product.name">
+  <mat-card-header>
+    <mat-card-title>{{ product.name }}</mat-card-title>
+    <mat-card-subtitle>{{ product.size }}</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p class="price">${{ product.price }}</p>
+    <p class="description">{{ product.description.substring(0, 80) }}...</p>
+    <div class="chips">
+      <mat-chip-set>
+        <mat-chip>{{ product.type | titlecase }}</mat-chip>
+        <mat-chip [highlighted]="product.inStock" [class.out-of-stock]="!product.inStock">
+          {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="viewDetails()">View Details</button>
+  </mat-card-actions>
+</mat-card>
